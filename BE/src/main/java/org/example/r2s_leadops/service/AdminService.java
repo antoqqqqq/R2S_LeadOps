@@ -7,7 +7,7 @@ import org.example.r2s_leadops.DTO.response.UserResponse;
 import org.example.r2s_leadops.constant.enumarate.LeadSourceEnum;
 import org.example.r2s_leadops.constant.enumarate.LeadStage;
 import org.example.r2s_leadops.constant.enumarate.UserRole;
-import org.example.r2s_leadops.entity.UserStatus;
+import org.example.r2s_leadops.constant.enumarate.UserStatus;
 
 import java.util.List;
 

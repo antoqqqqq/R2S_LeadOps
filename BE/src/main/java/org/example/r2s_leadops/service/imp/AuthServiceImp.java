@@ -7,7 +7,7 @@ import org.example.r2s_leadops.DTO.request.ChangePasswordRequest;
 import org.example.r2s_leadops.DTO.request.ForgotPasswordRequest;
 import org.example.r2s_leadops.constant.enumarate.UserRole;
 import org.example.r2s_leadops.DTO.response.UserResponse;
-import org.example.r2s_leadops.entity.UserStatus;
+import org.example.r2s_leadops.constant.enumarate.UserStatus;
 import org.example.r2s_leadops.mapper.UserMapper;
 import org.example.r2s_leadops.DTO.response.AuthResponse;
 import org.example.r2s_leadops.DTO.request.LoginRequest;

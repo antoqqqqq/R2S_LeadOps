@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.r2s_leadops.constant.enumarate.UserRole;
-import org.example.r2s_leadops.entity.UserStatus;
+import org.example.r2s_leadops.constant.enumarate.UserStatus;
 
 import java.time.OffsetDateTime;
 

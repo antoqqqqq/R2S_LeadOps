@@ -8,7 +8,7 @@ import org.example.r2s_leadops.constant.enumarate.LeadSourceEnum;
 import org.example.r2s_leadops.constant.enumarate.LeadStage;
 import org.example.r2s_leadops.constant.enumarate.UserRole;
 import org.example.r2s_leadops.entity.User;
-import org.example.r2s_leadops.entity.UserStatus;
+import org.example.r2s_leadops.constant.enumarate.UserStatus;
 import org.example.r2s_leadops.exception.ResourceNotFoundException;
 import org.example.r2s_leadops.mapper.LeadMapper;
 import org.example.r2s_leadops.mapper.UserMapper;

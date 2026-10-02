@@ -9,7 +9,7 @@ import org.example.r2s_leadops.DTO.response.UserResponse;
 import org.example.r2s_leadops.constant.enumarate.LeadSourceEnum;
 import org.example.r2s_leadops.constant.enumarate.LeadStage;
 import org.example.r2s_leadops.constant.enumarate.UserRole;
-import org.example.r2s_leadops.entity.UserStatus;
+import org.example.r2s_leadops.constant.enumarate.UserStatus;
 import org.example.r2s_leadops.service.AdminService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,7 +39,7 @@ public class AdminController {
     }
 
     @GetMapping("/{userId}")
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")//spring security
     public ResponseEntity<UserResponse> getUserById(@PathVariable Long userId) {
         return ResponseEntity.ok(adminService.getUserById(userId));
     }
