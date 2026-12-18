@@ -3,6 +3,7 @@ package org.example.r2s_leadops.controller.core;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.r2s_leadops.DTO.PageResponse;
+import org.example.r2s_leadops.DTO.request.AdminUserRequest;
 import org.example.r2s_leadops.DTO.request.AdminResetPasswordRequest;
 import org.example.r2s_leadops.DTO.response.LeadResponse;
 import org.example.r2s_leadops.DTO.response.UserResponse;
@@ -25,6 +26,12 @@ public class AdminController {
 
     private final AdminService adminService;
 
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public UserResponse createUser(@Valid @RequestBody AdminUserRequest request) {
+        return adminService.createUser(request);
+    }
+
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
     public ResponseEntity<PageResponse<List<UserResponse>>> getUsers(
@@ -33,8 +40,6 @@ public class AdminController {
             @RequestParam(required = false) UserRole role,
             @RequestParam(required = false) UserStatus status,
             @RequestParam(required = false) String search) {
-        System.out.println("=== CONTROLLER REACHED ===");
-
         return ResponseEntity.ok(adminService.getUsers(page, size, role, status, search));
     }
 
@@ -42,6 +47,14 @@ public class AdminController {
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")//spring security
     public ResponseEntity<UserResponse> getUserById(@PathVariable Long userId) {
         return ResponseEntity.ok(adminService.getUserById(userId));
+    }
+
+    @PutMapping("/{userId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public UserResponse updateUser(
+            @PathVariable Long userId,
+            @Valid @RequestBody AdminUserRequest request) {
+        return adminService.updateUser(userId, request);
     }
 
     @PutMapping("/{userId}/lock")

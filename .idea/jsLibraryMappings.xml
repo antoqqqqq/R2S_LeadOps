@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptLibraryMappings">
+    <file url="file://$PROJECT_DIR$/FE/MyApp" libraries="{R2S_LeadOps/FE/MyApp/node_modules}" />
+    <file url="file://$PROJECT_DIR$/FE/MyApp" libraries="{R2S_LeadOps/FE/MyApp/node_modules}" />
+  </component>
+</project>

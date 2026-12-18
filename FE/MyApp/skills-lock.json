@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "eas-hosting": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "5066b216cdcd141a633ec1ceed5b2f2c29226686f5f80d510fa3f51c537d90ff",
+      "skillPath": "plugins/expo/skills/eas-hosting/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

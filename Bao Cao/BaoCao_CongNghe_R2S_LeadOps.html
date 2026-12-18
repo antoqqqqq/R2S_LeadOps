@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Báo cáo công nghệ R2S LeadOps</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #17243b;
+      background: #e8edf5;
+      font: 9.25pt/1.28 Arial, "Segoe UI", sans-serif;
+    }
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 10mm auto;
+      padding: 12mm 13mm 13mm;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2mm 8mm #24324a24;
+    }
+    .eyebrow {
+      margin: 0 0 2mm;
+      color: #2372cf;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; color: #132f63; font-size: 22pt; line-height: 1.08; }
+    h2 { margin: 0 0 2mm; color: #173c77; font-size: 12pt; }
+    h3 { margin: 0 0 1.2mm; color: #163d72; font-size: 10pt; }
+    p { margin: 0 0 2mm; }
+    .subtitle { margin: 2mm 0 4mm; color: #53647b; font-size: 10pt; }
+    .intro {
+      margin: 0 0 4mm;
+      padding: 3mm 4mm;
+      border-left: 3px solid #3789ec;
+      border-radius: 2mm;
+      background: #f0f6ff;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+    .card {
+      padding: 3mm 3.5mm;
+      border: 1px solid #d6e2f1;
+      border-radius: 2mm;
+      background: #fbfdff;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block;
+      margin: 0 0 1.5mm;
+      padding: .6mm 1.8mm;
+      border-radius: 8mm;
+      color: #1958a3;
+      background: #e6f1ff;
+      font-size: 7.5pt;
+      font-weight: 700;
+    }
+    .flow {
+      margin: 3mm 0;
+      padding: 2.5mm 3mm;
+      border-radius: 2mm;
+      color: #173c77;
+      background: #edf5ff;
+      text-align: center;
+      font-weight: 700;
+    }
+    .small { color: #54657b; font-size: 8pt; }
+    .highlight { color: #194f91; font-weight: 700; }
+    .section { margin-top: 3mm; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.15pt;
+      line-height: 1.2;
+    }
+    th, td { padding: 1.7mm 2mm; border: 1px solid #d7e1ef; vertical-align: top; }
+    th { color: #fff; background: #204d88; text-align: left; }
+    td:first-child { width: 19%; font-weight: 700; color: #173c77; }
+    td:nth-child(2) { width: 38%; }
+    .notice {
+      margin-top: 3mm;
+      padding: 2.5mm 3mm;
+      border: 1px solid #f0d48a;
+      border-radius: 2mm;
+      background: #fff9e9;
+    }
+    .conclusion {
+      margin-top: 3mm;
+      padding: 2.5mm 3mm;
+      border-radius: 2mm;
+      color: #164b3a;
+      background: #eaf7f1;
+    }
+    .footer {
+      position: absolute;
+      right: 13mm;
+      bottom: 7mm;
+      left: 13mm;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 1.5mm;
+      border-top: 1px solid #dce5ef;
+      color: #68778b;
+      font-size: 7.5pt;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="page">
+      <p class="eyebrow">R2S LeadOps · Báo cáo công nghệ</p>
+      <h1>Nền tảng công nghệ</h1>
+      <p class="subtitle">Giải thích kiến trúc, vai trò từng lớp và lựa chọn công nghệ tương đương</p>
+
+      <div class="intro">
+        <strong>R2S LeadOps</strong> là ứng dụng CRM hỗ trợ quản lý khách hàng tiềm năng (Lead),
+        hoạt động chăm sóc và quy trình bán hàng. Ứng dụng di động/web gửi yêu cầu đến backend
+        qua API; backend xử lý nghiệp vụ và đọc/ghi dữ liệu trong cơ sở dữ liệu quan hệ.
+      </div>
+
+      <div class="flow">React Native / Expo → REST API (JSON) → Spring Boot → PostgreSQL</div>
+
+      <div class="grid">
+        <section class="card">
+          <span class="tag">GIAO DIỆN · FE</span>
+          <h3>React Native + Expo</h3>
+          <p>Dự án dùng <strong>React 19, React Native 0.88, Expo SDK 58</strong> và
+            <strong>TypeScript 6</strong>. Một codebase phục vụ Android, iOS và web; Expo cung cấp
+            công cụ/phần tích hợp thiết bị, còn TypeScript giúp phát hiện lỗi kiểu dữ liệu sớm.</p>
+          <p><strong>Expo Router</strong> tổ chức điều hướng theo tệp. <strong>SecureStore</strong>
+            lưu token trên thiết bị; ứng dụng dùng <code>fetch</code> gọi API, không phải Axios.</p>
+        </section>
+        <section class="card">
+          <span class="tag">NGHIỆP VỤ · BE</span>
+          <h3>Java + Spring Boot</h3>
+          <p>Backend dùng <strong>Java 21, Spring Boot 4.1</strong> để cung cấp REST API. Các lớp
+            Controller – Service – Repository tách tiếp nhận yêu cầu, xử lý nghiệp vụ và truy cập dữ liệu.</p>
+          <p><strong>Spring Security + JWT</strong> bảo vệ API; Bean Validation kiểm tra dữ liệu;
+            Spring Data JPA/Hibernate ánh xạ đối tượng Java sang bảng SQL; Lombok giảm mã lặp.</p>
+        </section>
+        <section class="card">
+          <span class="tag">LƯU TRỮ</span>
+          <h3>PostgreSQL 16</h3>
+          <p>Cơ sở dữ liệu quan hệ phù hợp dữ liệu CRM có liên kết rõ như người dùng, Lead,
+            hoạt động và lịch hẹn. Ràng buộc và giao dịch giúp dữ liệu nhất quán. Backend kết nối
+            PostgreSQL qua JDBC và JPA.</p>
+        </section>
+        <section class="card">
+          <span class="tag">GIAO TIẾP & CHẠY DỰ ÁN</span>
+          <h3>REST, JSON, JWT, Docker</h3>
+          <p>FE gọi các endpoint <code>/api/v1</code> bằng HTTP/HTTPS; JWT được gửi trong
+            <code>Authorization: Bearer</code>. Docker Compose hiện cấu hình container
+            PostgreSQL để phát triển cục bộ; không đồng nghĩa toàn bộ hệ thống đã được đóng gói.</p>
+        </section>
+      </div>
+
+      <section class="section">
+        <h2>Vì sao cách chia lớp này hữu ích?</h2>
+        <p>Giao diện tập trung vào thao tác người dùng; backend giữ luật nghiệp vụ và quyền truy cập;
+          PostgreSQL lưu dữ liệu lâu dài. Có thể thay đổi một lớp mà ít ảnh hưởng lớp còn lại nếu
+          hợp đồng API được giữ ổn định. Đổi lại, cần quản lý API, phiên bản và cấu hình môi trường
+          giữa frontend/backend một cách nhất quán.</p>
+      </section>
+
+      <p class="small"><strong>Đối chiếu thực tế:</strong> package.json, build.gradle, application.properties,
+        compose.yaml và API_CONTRACT.md của repository; Expo SDK đối chiếu tài liệu phiên bản 58.</p>
+      <div class="footer"><span>R2S LeadOps · Tài liệu tham khảo công nghệ</span><span>1 / 2 · Mặt trước</span></div>
+    </article>
+
+    <article class="page">
+      <p class="eyebrow">R2S LeadOps · Đánh giá lựa chọn</p>
+      <h1>So sánh & nhận xét</h1>
+      <p class="subtitle">Công nghệ tương đương không phải lúc nào cũng thay thế trực tiếp cho nhau.</p>
+
+      <table>
+        <thead>
+          <tr><th>Hạng mục</th><th>R2S đang dùng</th><th>Phương án tương đương & khác biệt</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ứng dụng</td>
+            <td>React Native + Expo + TypeScript: tái sử dụng kỹ năng JavaScript/React; Expo đơn giản hóa phát triển đa nền tảng.</td>
+            <td><strong>Flutter</strong> (Dart) cũng chạy đa nền tảng, kiểm soát giao diện đồng nhất tốt; cần hệ sinh thái/kỹ năng Dart. Native Swift/Kotlin cho tích hợp sâu nhưng phải duy trì hai ứng dụng.</td>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>Java + Spring Boot: hệ sinh thái lớn, cấu trúc rõ, phù hợp dịch vụ nghiệp vụ có phân quyền và dữ liệu.</td>
+            <td><strong>NestJS</strong> (TypeScript) dùng chung ngôn ngữ với FE, thường gọn cho đội JS. <strong>ASP.NET Core</strong> có hiệu năng và tooling tốt trong hệ .NET. Đổi framework không tự động đổi chất lượng kiến trúc.</td>
+          </tr>
+          <tr>
+            <td>Cơ sở dữ liệu</td>
+            <td>PostgreSQL: SQL, giao dịch và quan hệ chặt; hợp dữ liệu CRM có liên kết và báo cáo.</td>
+            <td><strong>MySQL</strong> cũng là cơ sở dữ liệu quan hệ và khá tương đương. <strong>MongoDB</strong> linh hoạt với tài liệu ít đồng nhất, nhưng quan hệ/giao dịch và truy vấn liên bảng cần thiết kế khác.</td>
+          </tr>
+          <tr>
+            <td>API</td>
+            <td>REST + JSON: mô hình tài nguyên đơn giản, dễ tích hợp và kiểm thử.</td>
+            <td><strong>GraphQL</strong> cho phép client chọn trường dữ liệu, hữu ích khi màn hình cần dữ liệu nhiều hình dạng; bù lại cần quản lý schema, quyền và độ phức tạp truy vấn. REST phù hợp nhu cầu hiện tại.</td>
+          </tr>
+          <tr>
+            <td>Xác thực</td>
+            <td>JWT Bearer: phù hợp API stateless; token được giữ bằng SecureStore trên mobile.</td>
+            <td><strong>Session + cookie</strong> dễ thu hồi phiên tập trung, nhưng cần quản lý session và CSRF. <strong>OAuth 2.0/OIDC</strong> phù hợp đăng nhập liên kết/SSO; không đồng nghĩa chỉ thay JWT.</td>
+          </tr>
+          <tr>
+            <td>Triển khai</td>
+            <td>Docker Compose hiện chạy PostgreSQL cục bộ; GitHub quản lý mã nguồn.</td>
+            <td><strong>VM</strong> đơn giản nhưng vận hành thủ công hơn; <strong>Kubernetes</strong> hỗ trợ điều phối nhiều container nhưng tăng độ phức tạp. Chỉ nên chọn khi nhu cầu tải/vận hành yêu cầu.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="notice">
+        <strong>Lưu ý: sơ đồ gửi kèm khác cấu hình repository.</strong>
+        Sơ đồ ghi Java 17/Spring Boot 3.x; build hiện khai báo Java 21/Spring Boot 4.1.0.
+        Spring Data JPA, Spring Security, Validation và Lombok có trong cấu hình; chưa thấy
+        dependency OpenAPI/Swagger. Chưa xác nhận tích hợp đang chạy với Facebook, ManyChat,
+        Make.com, Zalo hay pipeline CI/CD. Mã nguồn hiện cũng chưa đủ căn cứ xác nhận multi-tenancy
+        theo Organization đã được triển khai hoàn chỉnh. Nên cập nhật sơ đồ hoặc đánh dấu rõ phần dự kiến.
+      </div>
+
+      <div class="conclusion">
+        <strong>Kết luận:</strong> Stack hiện tại phù hợp để xây dựng CRM đa nền tảng theo mô hình
+        client–API–database. Lợi thế chính là tái sử dụng React/TypeScript ở FE, backend Java có cấu trúc
+        và PostgreSQL bảo đảm dữ liệu quan hệ. Ưu tiên tiếp theo: đồng bộ sơ đồ với phiên bản thực,
+        hoàn thiện cấu hình bảo mật cho môi trường triển khai và chỉ công bố các tích hợp/CI/CD khi đã có bằng chứng vận hành.
+      </div>
+
+      <p class="small section"><strong>Nguồn:</strong> manifest FE/BE và cấu hình dự án trong repository R2S LeadOps;
+        sơ đồ kiến trúc do người dùng cung cấp. Các so sánh là nhận xét kỹ thuật tổng quan, không phải benchmark.</p>
+      <div class="footer"><span>R2S LeadOps · Tài liệu tham khảo công nghệ</span><span>2 / 2 · Mặt sau</span></div>
+    </article>
+  </main>
+</body>
+</html>

@@ -13,4 +13,8 @@ public class ResourceNotFoundException extends RuntimeException {
     public static ResourceNotFoundException leadNotFound(Long leadId) {
         return new ResourceNotFoundException("Lead with id " + leadId + " was not found");
     }
+
+    public static ResourceNotFoundException organizationNotFound(Long organizationId) {
+        return new ResourceNotFoundException("Organization with id " + organizationId + " was not found");
+    }
 }

@@ -51,7 +51,10 @@ CREATE TYPE activity_type_enum AS ENUM (
 
 CREATE TYPE activity_result_enum AS ENUM (
     'CONNECTED', 'NO_ANSWER', 'INTERESTED', 'NOT_INTERESTED',
-    'CALLBACK', 'SUCCESS', 'FAILED', 'OTHER'
+    'CALLBACK', 'SUCCESS', 'FAILED', 'OTHER', 'RESPONDED',
+    'REQUEST_QUOTE', 'CONSULTATION_ATTENDED', 'QUOTE_SENT',
+    'REGISTERED_PAID', 'REFUSED', 'INSUFFICIENT_BUDGET',
+    'CHOSE_COMPETITOR', 'NOT_FIT', 'NO_RESPONSE_7D', 'UNREACHABLE'
 );
 
 CREATE TYPE appointment_status_enum AS ENUM (
@@ -226,6 +229,7 @@ CREATE TABLE lead_activities (
     next_action_at TIMESTAMP,
     old_status_id INT REFERENCES lead_statuses(id) ON DELETE SET NULL,
     new_status_id INT REFERENCES lead_statuses(id) ON DELETE SET NULL,
+    appointment_id INT REFERENCES appointments(id) ON DELETE CASCADE,
     performed_by INT REFERENCES users(id) ON DELETE SET NULL,
     performed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -245,6 +249,43 @@ CREATE TABLE lead_score_events (
     score_after INT NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+
+-- ==========================================
+-- 10A. LEAD SCORE RULES
+-- ==========================================
+
+CREATE TABLE lead_score_rules (
+    id SERIAL PRIMARY KEY,
+    rule_code VARCHAR(50) NOT NULL UNIQUE,
+    description VARCHAR(200) NOT NULL,
+    score_change INTEGER NOT NULL,
+    fixed_stage lead_stage,
+    active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+INSERT INTO lead_score_rules (rule_code, description, score_change, fixed_stage, active) VALUES
+('INITIAL_SCORE', 'Điểm khởi tạo', 20, NULL, TRUE),
+('ACTIVITY_CONTACTED', 'Liên hệ được', 10, NULL, TRUE),
+('ACTIVITY_RESPONDED', 'Khách phản hồi', 5, NULL, TRUE),
+('ACTIVITY_APPOINTMENT', 'Hẹn lịch tư vấn', 15, NULL, TRUE),
+('ACTIVITY_QUOTE_REQUEST', 'Yêu cầu báo giá/tư vấn', 20, NULL, TRUE),
+('ACTIVITY_CONSULTATION', 'Tham gia tư vấn/demo', 20, NULL, TRUE),
+('ACTIVITY_QUOTE_SENT', 'Đã gửi báo giá', 0, 'SALE', TRUE),
+('ACTIVITY_REGISTERED_PAID', 'Đã đăng ký/thanh toán', 0, 'WON', TRUE),
+('ACTIVITY_UNREACHABLE', 'Không liên hệ được', -50, NULL, TRUE),
+('ACTIVITY_INACTIVE_7D', 'Không phản hồi quá 7 ngày', -5, NULL, TRUE),
+('ACTIVITY_REJECTED', 'Từ chối / không quan tâm', 0, 'LOST', TRUE),
+('ACTIVITY_INSUFFICIENT_BUDGET', 'Không đủ ngân sách', 0, 'LOST', TRUE),
+('ACTIVITY_CHOSE_COMPETITOR', 'Chọn đối thủ', 0, 'LOST', TRUE),
+('ACTIVITY_NOT_FIT', 'Không phù hợp', 0, 'LOST', TRUE),
+('ACTIVITY_OTHER', 'Khác', 0, NULL, TRUE),
+('ACTIVITY_UPDATE', 'Cập nhật kết quả Activity', 0, NULL, TRUE)
+ON CONFLICT (rule_code) DO UPDATE SET
+    description = EXCLUDED.description,
+    score_change = EXCLUDED.score_change,
+    fixed_stage = EXCLUDED.fixed_stage,
+    active = EXCLUDED.active;
 
 
 -- ==========================================
@@ -369,6 +410,7 @@ CREATE INDEX idx_opportunities_course ON lead_opportunities(course_id);
 CREATE INDEX idx_opportunities_status ON lead_opportunities(status_id);
 CREATE INDEX idx_opportunities_assigned_user ON lead_opportunities(assigned_user_id);
 CREATE INDEX idx_activities_opportunity ON lead_activities(opportunity_id);
+CREATE INDEX idx_activities_appointment ON lead_activities(appointment_id);
 CREATE INDEX idx_score_events_opportunity ON lead_score_events(opportunity_id);
 CREATE INDEX idx_assignments_opportunity ON lead_assignments(opportunity_id);
 CREATE INDEX idx_appointments_opportunity ON appointments(opportunity_id);

@@ -1,0 +1,31 @@
+user_intent:
+  raw_request: "Document the current project architecture."
+  inferred_acceptance:
+    - "Describe route, feature, component, hook, service, data and contract boundaries."
+    - "Record current role-aware behavior and the demo/backend seam."
+  cleanup_required: false
+strategy: minimal_runtime
+runtime_reachable:
+  - src/app
+  - src/features
+  - src/components
+  - src/hooks
+  - src/services
+  - src/types
+  - src/data
+must_rewrite: []
+copy_as_is:
+  - src/app
+  - src/features
+  - src/components
+  - src/hooks
+  - src/services
+  - src/types
+  - src/data
+legacy_allowed_to_remain: []
+defer_cleanup:
+  - "Replace in-memory services with an authenticated API repository when backend integration is approved."
+full_rewrite_reason: null
+implementation_rule: >
+  This is an architecture inventory, not a rewrite task. Do not infer implementation scope
+  from source anchors; any future code change must define its own acceptance boundary.

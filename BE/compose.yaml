@@ -4,13 +4,15 @@ services:
     container_name: r2s_postgres
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: rootpassword
-      POSTGRES_DB: r2s_leadops
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in BE/.env}
+      POSTGRES_DB: ${DB_NAME:-r2s_leadops}
     ports:
-      - "5432:5432"
+      - "55432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
 volumes:
   postgres_data:
+    external: true
+    name: r2s_leadops_postgres_data

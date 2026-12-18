@@ -7,6 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.example.r2s_leadops.service.JwtRevocationService;
 import org.example.r2s_leadops.service.imp.JwtServiceImp;
 import org.example.r2s_leadops.service.imp.CustomUserDetailsServiceImp;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -28,6 +29,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtServiceImp jwtService;
     private final CustomUserDetailsServiceImp userDetailsService;
+    private final JwtRevocationService jwtRevocationService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -43,6 +45,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = header.substring(7);
         try {
             Claims claims = jwtService.parseAndValidate(token);
+            if (jwtRevocationService.isRevoked(token)) {
+                SecurityContextHolder.clearContext();
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "JWT has been revoked");
+                return;
+            }
             String email = claims.get("email", String.class);
 
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
@@ -58,9 +65,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (JwtException | IllegalArgumentException ex) {
-            // Token khong hop le / het han -> khong set Authentication, request se bi 401
-            // boi entry point neu endpoint yeu cau dang nhap.
             SecurityContextHolder.clearContext();
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or expired JWT");
+            return;
         }
 
         filterChain.doFilter(request, response);

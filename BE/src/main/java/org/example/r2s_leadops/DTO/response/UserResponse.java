@@ -17,6 +17,9 @@ public class UserResponse {
     private Integer id;
     private String fullName;
     private String email;
+    private String phone;
+    private Integer organizationId;
+    private String organizationName;
     private UserRole role;
     private UserStatus status;
     private OffsetDateTime createdAt;

@@ -31,6 +31,12 @@ public class WebhookEvent {
     @Column(name = "external_event_id", length = 100)
     private String externalEventId;
 
+    @Column(name = "processed_lead_id")
+    private Integer processedLeadId;
+
+    @Column(name = "processed_opportunity_id")
+    private Integer processedOpportunityId;
+
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "payload")
     private Map<String, Object> payload;
