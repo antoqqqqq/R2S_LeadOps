@@ -61,6 +61,7 @@ public class SecurityConfig {
                         .requestMatchers("/hook/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/integrations/*/leads").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/integrations/*/verify").permitAll()
+                        .requestMatchers("/health").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/v1/auth/**").permitAll()
